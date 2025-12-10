@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un tableau à la collection</title>
+    {% load static %}
+
+    <style>
+        body {
+            background-image: url("https://media.timeout.com/images/105489715/750/562/image.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            width: 50%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid white;
+        }
+
+        form {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        input, textarea, select {
+            width: 95%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: 1px solid white;
+            background: rgba(255,255,255,0.8);
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .success {
+            background: rgba(0,255,0,0.2);
+            border: 1px solid green;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: lightgreen;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🖌 Ajouter une œuvre</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">➕ Ajouter</button>
+        </form>
+
+        <a href="/">⬅ Retour à l'accueil</a>
+
+    </div>
+
+</body>
+</html>

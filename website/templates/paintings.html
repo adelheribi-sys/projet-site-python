@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection d’œuvres</title>
+
+    <style>
+        body {
+            background-image: url("https://media.timeout.com/images/105489715/750/562/image.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            width: 60%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid white;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 60%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-left: 5px;
+            border-radius: 10px;
+            border: 1px solid white;
+            background: rgba(255,255,255,0.7);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .list li {
+            margin: 8px 0;
+        }
+
+        .btn-return {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            border: 1px solid white;
+        }
+
+        .btn-return:hover {
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        
+        <h1> Collection — {{ nb_paintings }} œuvres</h1>
+
+        <form method="get">
+            <input type="text" name="search" placeholder="Rechercher une œuvre..." value="{{ search }}">
+            <button type="submit">Rechercher</button>
+
+            {% if search %}
+                <a href="/Oeuvre" style="margin-left:10px;">❌ Effacer</a>
+            {% endif %}
+        </form>
+
+        <!-- 🖼 Liste des œuvres -->
+        <div class="list">
+        {% if paintings %}
+            <ul>
+                {% for p in paintings %}
+                    <li><a href="/Oeuvre/{{ p.id }}">➡ {{ p.Name }}</a></li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p><em>Aucune œuvre trouvée.</em></p>
+        {% endif %}
+        </div>
+
+        <a href="/" class="btn-return">🏠 Retour à l'accueil</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ one_painting.Name }}</title>
+
+    <style>
+        body {
+            background-image: url("https://media.timeout.com/images/105489715/750/562/image.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #ffd700;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1> {{ one_painting.Name }}</h1>
+
+        <p><strong>Nom :</strong> {{ one_painting.Name }}</p>
+        <p><strong>Description :</strong> {{ one_painting.Description }}</p>
+        <p><strong>Poids :</strong> {{ one_painting.weight }} kg</p>
+        <p><strong>Statut :</strong> {{ one_painting.status }}</p>
+
+        <br>
+        <a href="/Oeuvre">⬅ Retour
